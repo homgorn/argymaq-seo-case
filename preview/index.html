@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ARGYMAQ KYRGYZSTAN — конные маршруты из Каракола</title>
+<meta name="description" content="Конные туры из Каракола: ущелье Каракола, Алтын-Арашан, Ала-Куль. От 1 до 5 дней, юрточный лагерь, трансфер из аэропорта." />
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,900&family=Manrope:wght@400;500;600;800&display=swap');
+
+  :root {
+    --ink:    #0E2A21;
+    --deep:   #123B2A;
+    --pine:   #1B4A34;
+    --moss:   #3A6B4F;
+    --sand:   #F4EDDE;
+    --sand-2: #E9DFCC;
+    --paper:  #FBF8EF;
+    --clay:   #C4572E;
+    --clay-d: #A63F1E;
+    --gold:   #D9A441;
+    --line:   rgba(14,42,33,.16);
+    --line-d: #0E2A21;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Manrope', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .wrap { max-width: 1240px; margin-inline: auto; padding-inline: 28px; }
+  @media (max-width: 640px) { .wrap { padding-inline: 18px; } }
+
+  ::selection { background: var(--gold); color: var(--ink); }
+
+  /* ─── НАВИГАЦИЯ ─────────────────────────────────────────── */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(18,59,42,.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(244,237,222,.18);
+  }
+  .nav-in { display: flex; align-items: center; justify-content: space-between; height: 62px; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--sand); }
+  .logo-mark {
+    width: 40px; height: 40px; border: 1.5px solid var(--sand);
+    display: grid; place-items: center; font-family: 'Fraunces'; font-weight: 900; font-size: 17px;
+    color: var(--sand); border-radius: 8px;
+  }
+  .logo-name { font-family: 'Fraunces'; font-weight: 600; font-size: 17px; letter-spacing: .02em; }
+  .logo-sub { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #9EC6AD; display: block; margin-top: -3px; }
+  .nav-links { display: flex; gap: 22px; list-style: none; font-size: 13px; font-weight: 600; }
+  .nav-links a { color: #BFE0CC; text-decoration: none; transition: color .18s; }
+  .nav-links a:hover, .nav-links a.active { color: #fff; }
+  .nav-cta {
+    font-family: 'Manrope'; font-weight: 800; font-size: 13px; letter-spacing: .04em;
+    color: var(--ink); background: var(--gold); padding: 11px 18px; border-radius: 4px;
+    text-decoration: none; text-transform: uppercase; transition: transform .18s, background .18s;
+    white-space: nowrap;
+  }
+  .nav-cta:hover { background: #EFC04F; transform: translateY(-1px); }
+  @media (max-width: 900px) { .nav-links { display: none; } }
+
+  /* ─── ХИРО ─────────────────────────────────────────────── */
+  .hero {
+    background: var(--deep);
+    color: var(--sand);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 3px solid var(--gold);
+  }
+  .hero-inner {
+    display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr);
+    gap: 48px; align-items: center; min-height: 640px;
+    padding-block: 54px 62px;
+    position: relative; z-index: 2;
+  }
+  @media (max-width: 1024px) { .hero-inner { grid-template-columns: 1fr; gap: 30px; min-height: 0; } }
+
+  .eyebrow {
+    font-size: 11px; letter-spacing: .24em; text-transform: uppercase; font-weight: 800;
+    color: var(--gold); display: flex; align-items: center; gap: 12px;
+    margin-bottom: 22px;
+  }
+  .eyebrow::before { content:''; display: block; width: 34px; height: 2px; background: var(--gold); }
+
+  .hero h1 {
+    font-family: 'Fraunces'; font-weight: 900; font-size: clamp(46px, 7.4vw, 96px);
+    line-height: .98; letter-spacing: -.03em; color: var(--sand);
+    margin-bottom: 26px;
+  }
+  .hero h1 .it { font-style: italic; font-weight: 400; color: #EADFC6; }
+  .hero h1 .clay { color: #E57A4A; }
+
+  .hero-lead { font-size: clamp(16px, 1.6vw, 19px); color: #CBDDCE; line-height: 1.55; max-width: 520px; font-weight: 500; }
+  .hero-lead strong { color: #fff; }
+
+  .hero-ctas { display: flex; gap: 12px; margin-top: 30px; flex-wrap: wrap; }
+  .btn {
+    font-family: 'Manrope'; font-weight: 800; font-size: 13px; letter-spacing: .04em;
+    padding: 15px 26px; border-radius: 4px; text-decoration: none; text-transform: uppercase;
+    transition: .2s; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 10px;
+  }
+  .btn-gold { background: var(--gold); color: var(--ink); }
+  .btn-gold:hover { background: #EFC04F; transform: translateY(-1px); }
+  .btn-outline { color: var(--sand); border: 1px solid rgba(244,237,222,.4); background: transparent; }
+  .btn-outline:hover { background: rgba(244,237,222,.08); border-color: var(--sand); }
+
+  .hero-meta {
+    display: flex; gap: 0; margin-top: 38px; border-top: 1px solid rgba(244,237,222,.16);
+    padding-top: 24px; flex-wrap: wrap;
+  }
+  .hm-cell { padding-right: 26px; margin-right: 26px; border-right: 1px solid rgba(244,237,222,.16); }
+  .hm-cell:last-child { border-right: none; padding-right: 0; margin-right: 0; }
+  .hm-n { font-family: 'Fraunces'; font-weight: 600; font-size: 26px; line-height: 1; color: #fff; }
+  .hm-l { font-size: 11px; color: #A3C3AF; letter-spacing: .04em; margin-top: 4px; }
+
+  /* арт: лошадь с горами — чистый SVG */
+  .hero-art { position: relative; }
+  .hero-frame {
+    background: linear-gradient(160deg, #1B4A34 0%, #123B2A 100%);
+    border: 1px solid rgba(244,237,222,.22);
+    border-radius: 6px; overflow: hidden; position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,.4);
+  }
+  .hero-frame svg { display: block; width: 100%; height: auto; }
+  .hero-tag {
+    position: absolute; bottom: 14px; left: 14px; z-index: 3;
+    background: rgba(14,42,33,.85); backdrop-filter: blur(6px);
+    border: 1px solid rgba(244,237,222,.25); border-radius: 4px;
+    padding: 9px 12px; font-size: 11px; font-weight: 700; color: #E9DFCC;
+    letter-spacing: .05em; text-transform: uppercase;
+  }
+  .hero-tag small { display:block; font-weight: 400; color: #9EC6AD; letter-spacing: .03em; text-transform: none; margin-top: 2px; }
+
+  .hero-deco { position:absolute; top: -70px; right: -90px; width: 460px; opacity: .25; pointer-events: none; }
+
+  /* ─── ПОЛОСА-«БЕСКОНЕЧНАЯ» ДЕКОРАТИВНАЯ ЛИНИЯ ─────────── */
+  .strip {
+    background: var(--sand); border-bottom: 1px solid var(--line);
+    overflow: hidden; white-space: nowrap; padding: 10px 0;
+    font-family: 'Fraunces'; font-style: italic; font-size: 15px; color: var(--pine);
+  }
+  .strip-anim { display: inline-flex; gap: 48px; animation: slide 22s linear infinite; width: max-content; }
+  @keyframes slide { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ─── СЕТКА МАРШРУТОВ ────────────────────────────────── */
+  .section { padding: 74px 0; }
+  .section-dark { background: var(--deep); color: var(--sand); }
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 38px; border-bottom: 2px solid var(--line-d); padding-bottom: 14px; }
+  .sec-head h2 { font-family: 'Fraunces'; font-weight: 600; font-size: clamp(28px, 4.4vw, 48px); line-height: 1.02; letter-spacing: -.02em; }
+  .sec-head p { font-size: 13px; color: #8FAE9D; max-width: 330px; line-height: 1.45; }
+  .sec-head .num { font-family: 'Fraunces'; font-size: 13px; color: var(--clay); letter-spacing: .12em; }
+
+  .tours { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; }
+  .tour { grid-column: span 2; text-decoration: none; color: inherit; display: flex; flex-direction: column; }
+  .tour:nth-child(4), .tour:nth-child(5) { grid-column: span 3; }
+  @media (max-width: 900px) {
+    .tours { grid-template-columns: 1fr; }
+    .tour, .tour:nth-child(4), .tour:nth-child(5) { grid-column: span 1; }
+  }
+  .tour-card {
+    background: var(--sand); border: 1px solid var(--line); border-radius: 6px;
+    padding: 20px; height: 100%; display: flex; flex-direction: column;
+    transition: transform .22s cubic-bezier(.2,.8,.2,1), box-shadow .22s, border-color .22s;
+    position: relative;
+  }
+  .tour-card:hover { transform: translateY(-4px); box-shadow: 0 18px 44px rgba(14,42,33,.16); border-color: var(--pine); }
+  .tour-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+  .tour-num { font-family: 'Fraunces'; font-size: 13px; letter-spacing: .12em; color: var(--clay); }
+  .tour-days { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--moss); font-weight: 800; background: rgba(58,107,79,.14); border-radius: 3px; padding: 4px 9px; }
+  .tour h3 { font-family: 'Fraunces'; font-weight: 600; font-size: 23px; line-height: 1.12; letter-spacing: -.015em; color: var(--deep); }
+  .tour p { font-size: 13.5px; line-height: 1.5; color: #3C4A3E; margin: 10px 0 14px; }
+  .tour-foot { margin-top: auto; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 12px; }
+  .tour-price { font-family: 'Fraunces'; font-weight: 900; font-size: 19px; color: var(--clay-d); }
+  .tour-price small { display: block; font-family: 'Manrope'; font-weight: 500; font-size: 10px; color: #66786C; letter-spacing: .04em; }
+  .tour-cta { font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--pine); }
+
+  /* бейдж на первом маршруте */
+  .badge-best {
+    position: absolute; top: 14px; right: -8px;
+    background: var(--clay); color: #fff; font-size: 10px; font-weight: 800; letter-spacing: .1em;
+    padding: 4px 10px; border-radius: 3px; text-transform: uppercase;
+    box-shadow: 0 3px 8px rgba(196,87,46,.4);
+  }
+
+  /* ─── УСЛУГИ-РИСKY: юрта и гостевой дом ─────────────── */
+  .stay { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 900px) { .stay { grid-template-columns: 1fr; } }
+  .stay-card {
+    border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+    background: var(--sand); display: flex; flex-direction: column;
+  }
+  .stay-art { background: var(--pine); }
+  .stay-art svg { display: block; width: 100%; height: auto; }
+  .stay-body { padding: 22px; }
+  .stay-body h3 { font-family: 'Fraunces'; font-weight: 600; font-size: 24px; color: var(--deep); margin-bottom: 10px; }
+  .stay-body p { font-size: 14px; color: #3C4A3E; line-height: 1.55; margin-bottom: 14px; }
+  .chip-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .chip {
+    font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase;
+    border: 1px solid var(--moss); color: var(--moss); padding: 5px 10px; border-radius: 99px;
+  }
+
+  /* ─── МУЗЫКАЛЬНАЯ ПОЛОСА ЦИФР (проверки владельца) ───── */
+  .owner-block {
+    border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink);
+    background: var(--gold); color: var(--ink);
+    padding: 26px 0; overflow: hidden; white-space: nowrap;
+    font-family: 'Fraunces'; font-style: italic; font-weight: 600; font-size: clamp(18px, 2.4vw, 30px);
+  }
+  .owner-anim { display: inline-flex; gap: 36px; animation: slide 26s linear infinite; width: max-content; }
+
+  /* ─── ФОРМА / КОНТАКТ ────────────────────────────────── */
+  .contact { display: grid; grid-template-columns: 1.05fr .95fr; gap: 46px; padding-block: 78px; align-items: start; }
+  @media (max-width: 1024px) { .contact { grid-template-columns: 1fr; } }
+  .contact h2 { font-family: 'Fraunces'; font-weight: 900; font-size: clamp(34px, 5vw, 58px); line-height: .99; letter-spacing: -.025em; }
+  .contact h2 span { color: var(--clay); }
+  .contact p { margin: 18px 0 0; font-size: 16px; color: #3C4A3E; line-height: 1.6; max-width: 460px; }
+  .contact-phone {
+    display: flex; align-items: center; gap: 14px; margin-top: 26px;
+    background: var(--deep); border-radius: 6px; padding: 16px 18px; max-width: 460px; text-decoration: none;
+    transition: transform .18s;
+  }
+  .contact-phone:hover { transform: translateY(-2px); }
+  .cp-ic { width: 44px; height: 44px; background: var(--gold); border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; }
+  .cp-n { font-family: 'Fraunces'; font-weight: 600; font-size: 20px; color: var(--sand); }
+  .cp-l { font-size: 11px; color: #9EC6AD; letter-spacing: .06em; text-transform: uppercase; font-weight: 700; }
+
+  .form { background: var(--sand); border: 1px solid var(--line); border-radius: 6px; padding: 26px; }
+  .form label { display: block; font-size: 10.5px; letter-spacing: .12em; font-weight: 800; text-transform: uppercase; color: var(--moss); margin: 16px 0 6px; }
+  .form input, .form select, .form textarea {
+    width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 4px;
+    background: var(--paper); font: inherit; color: var(--ink); outline: none; transition: border-color .18s;
+  }
+  .form input:focus, .form select:focus, .form textarea:focus { border-color: var(--pine); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 640px) { .form-row { grid-template-columns: 1fr; } }
+  .form button { width: 100%; margin-top: 20px; }
+
+  /* ─── ФУТЕР ─────────────────────────────────────────── */
+  footer { background: var(--ink); color: #A8C6B4; padding: 40px 0 26px; }
+  .foot-in { display: flex; justify-content: space-between; gap: 26px; flex-wrap: wrap; border-bottom: 1px solid rgba(244,237,222,.14); padding-bottom: 24px; }
+  .foot-logo { font-family: 'Fraunces'; font-weight: 900; font-size: 22px; color: var(--sand); }
+  .foot-cols { display: flex; gap: 44px; flex-wrap: wrap; font-size: 12px; }
+  .foot-h { font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: #5F8A70; margin-bottom: 8px; }
+  .foot-cols a { color: #C3DCCB; text-decoration: none; display: block; padding: 2px 0; }
+  .foot-cols a:hover { color: #fff; }
+  .foot-bot { display: flex; justify-content: space-between; gap: 18px; padding-top: 20px; font-size: 11px; color: #62866F; flex-wrap: wrap; }
+
+  /* ─── КАРТОЧКА-«ОКОШКО» ВНУТРЕННЕГО ОТЧЁТА ДЛЯ КЛИЕНТА ─ */
+  .note-for-client {
+    margin: 0 auto 0; max-width: 1240px; padding: 16px 28px 0;
+    font-size: 11.5px; color: #8A8F8A; letter-spacing: .02em;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="/">
+      <span class="logo-mark">A</span>
+      <span>
+        <span class="logo-name">ARGYMAQ</span>
+        <span class="logo-sub">Kyrgyzstan</span>
+      </span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#tours" class="active">Маршруты</a></li>
+      <li><a href="#stay">Проживание</a></li>
+      <li><a href="#book">Трансфер</a></li>
+      <li><a href="#book">Контакты</a></li>
+    </ul>
+    <a class="nav-cta" href="https://wa.me/996501282030" target="_blank" rel="noopener">WhatsApp →</a>
+  </div>
+</nav>
+
+<!-- ХИРО -->
+<header class="hero">
+  <svg class="hero-deco" viewBox="0 0 460 240" fill="none" aria-hidden="true">
+    <circle cx="230" cy="190" r="110" stroke="#D9A441" stroke-width="2" stroke-dasharray="4 10"/>
+    <ellipse cx="230" cy="200" rx="200" ry="26" stroke="#D9A441" stroke-width="2"/>
+  </svg>
+
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Конные туры · Иссык-Куль</div>
+      <h1>Ещё раз <span class="it">на</span><br><span class="clay">коне.</span></h1>
+      <p class="hero-lead">
+        Маршруты из Каракола: <strong>ущелье Каракола, Алтын-Арашан и Ала-Куль</strong>.
+        Однодневная поездка, два дня в юрточном лагере или поход на все лето.
+      </p>
+
+      <div class="hero-ctas">
+        <a class="btn btn-gold" href="#tours">Смотреть маршруты →</a>
+        <a class="btn btn-outline" href="#book">Как забронировать</a>
+      </div>
+
+      <div class="hero-meta">
+        <div class="hm-cell">
+          <div class="hm-n">5</div>
+          <div class="hm-l">маршрутов от 1 до 5 дней</div>
+        </div>
+        <div class="hm-cell">
+          <div class="hm-n">2</div>
+          <div class="hm-l">варианта ночёвки: гостевой дом / юрта</div>
+        </div>
+        <div class="hm-cell">
+          <div class="hm-n">24/7</div>
+          <div class="hm-l">ответим в WhatsApp</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="hero-frame">
+        <!-- АРТ: всадник · горы · Ала-Куль -->
+        <svg viewBox="0 0 640 520" role="img" aria-label="Всадник на фоне гор и озера Ала-Куль">
+          <!-- небо -->
+          <rect width="640" height="520" fill="url(#sky)"/>
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0E2A21"/>
+              <stop offset=".45" stop-color="#1B4A34"/>
+              <stop offset="1" stop-color="#3A6B4F"/>
+            </linearGradient>
+            <linearGradient id="lake" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0F5A78"/>
+              <stop offset=".5" stop-color="#2B6F8A"/>
+              <stop offset="1" stop-color="#8FB6C6"/>
+            </linearGradient>
+            <linearGradient id="ridge1" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#1F4030"/><stop offset="1" stop-color="#123B2A"/>
+            </linearGradient>
+            <linearGradient id="ridge2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#274B38"/><stop offset="1" stop-color="#173B2C"/>
+            </linearGradient>
+            <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#213B2B"/><stop offset="1" stop-color="#0E2A21"/>
+            </linearGradient>
+          </defs>
+
+          <!-- солнце -->
+          <circle cx="500" cy="96" r="56" fill="#D9A441"/>
+          <circle cx="500" cy="96" r="86" fill="#D9A441" opacity=".14"/>
+
+          <!-- горы, дальние -->
+          <path fill="url(#ridge2)" d="M0 258 L90 168 L150 226 L238 120 L312 224 L392 142 L470 236 L560 156 L640 244 L640 520 L0 520 Z"/>
+          <!-- снежные шапки -->
+          <path fill="#F4EDDE" opacity=".85" d="M225 142 L238 120 L251 142 L242 148 Z"/>
+          <path fill="#F4EDDE" opacity=".85" d="M137 172 L150 154 L164 172 L152 179 Z"/>
+          <path fill="#F4EDDE" opacity=".85" d="M468 244 L478 232 L489 244 L478 250 Z" opacity=".7"/>
+          <!-- горы, ближние -->
+          <path fill="url(#ridge1)" d="M0 300 L70 236 L128 292 L196 208 L288 296 L352 236 L428 300 L508 230 L576 298 L640 270 L640 520 L0 520 Z"/>
+
+          <!-- Ала-Куль: бирюзовая полоса озера -->
+          <path fill="url(#lake)" d="M0 312 L120 312 L196 250 L230 312 L332 312 L428 262 L470 312 L560 312 L640 300 L640 348 L0 348 Z" opacity=".9"/>
+
+          <!-- земля -->
+          <path fill="url(#ground)" d="M0 340 L110 330 L210 344 L320 332 L430 344 L540 334 L640 344 L640 520 L0 520 Z"/>
+
+          <!-- юрты -->
+          <g transform="translate(72,352)">
+            <path d="M0 0 L34 -24 L68 0 Z" fill="#F4EDDE"/>
+            <rect x="2" y="0" width="64" height="30" fill="#E9DFCC"/>
+            <path d="M-2 0 L72 0" stroke="#123B2A" stroke-width="3"/>
+            <rect x="26" y="14" width="16" height="16" fill="#C4572E"/>
+          </g>
+          <g transform="translate(470,348) scale(.8)">
+            <path d="M0 0 L34 -24 L68 0 Z" fill="#F4EDDE"/>
+            <rect x="2" y="0" width="64" height="30" fill="#E9DFCC"/>
+            <path d="M-2 0 L72 0" stroke="#123B2A" stroke-width="3"/>
+          </g>
+
+          <!-- всадник -->
+          <g transform="translate(235,250)" stroke="#F4EDDE" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <!-- туловище лошади -->
+            <path d="M20 120 C10 96 22 78 60 70 C104 60 150 66 190 82"/>
+            <!-- грудь и шея -->
+            <path d="M182 82 C196 60 198 36 214 18"/>
+            <!-- голова -->
+            <path d="M214 18 C226 14 234 22 230 34"/>
+            <!-- хвост -->
+            <path d="M26 118 C-2 126 -18 158 4 172"/>
+            <!-- ноги -->
+            <path d="M62 74 L46 112 L54 148"/>
+            <path d="M96 84 L90 120 L102 150"/>
+            <path d="M132 82 L152 118 L146 152"/>
+            <path d="M170 84 L186 118 L202 140"/>
+            <!-- всадник -->
+            <path d="M120 36 C128 22 148 18 158 30"/>
+            <path d="M128 62 L116 30"/>
+            <path d="M146 60 L158 28"/>
+            <path d="M124 58 L92 78"/>
+            <path d="M152 58 L182 66"/>
+          </g>
+
+          <!-- звёзды -->
+          <g fill="#F4EDDE">
+            <circle cx="80" cy="60" r="2.4"/><circle cx="150" cy="38" r="1.8"/><circle cx="300" cy="44" r="2"/>
+            <circle cx="380" cy="70" r="1.6"/><circle cx="580" cy="30" r="2.2"/><circle cx="610" cy="110" r="1.5"/>
+          </g>
+        </svg>
+        <div class="hero-tag">Ала-Куль · 3521 м<small>Маршрут «4 дня»</small></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Декоративная полоса -->
+<div class="strip" aria-hidden="true">
+  <div class="strip-anim">
+    <span>Karakol Gorge ·</span><span>Altyn Arashan Hot Springs ·</span><span>Ala-Kul Lake ·</span>
+    <span>Jeti-Oguz ·</span><span>Yurt camp ·</span><span>Horseback ·</span>
+    <span>Karakol Gorge ·</span><span>Altyn Arashan Hot Springs ·</span><span>Ala-Kul Lake ·</span>
+    <span>Jeti-Oguz ·</span><span>Yurt camp ·</span><span>Horseback ·</span>
+  </div>
+</div>
+
+<!-- МАРШРУТЫ -->
+<section class="section" id="tours">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="num">01 / МАРШРУТЫ</div>
+        <h2>Пять программ,<br>от первого всадника до Ала-Куля</h2>
+      </div>
+      <p>Цены указываем по запросу после брифа — зависит от группы, сезона и программы.<br><em>Цены чиним вместе с владельцем на следующем спринте.</em></p>
+    </div>
+
+    <div class="tours">
+      <a class="tour" href="#book">
+        <div class="tour-card">
+          <span class="badge-best">Самый быстрый старт</span>
+          <div class="tour-top"><span class="tour-num">01</span><span class="tour-days">1 день</span></div>
+          <h3>Ущелье Каракола</h3>
+          <p>Первая поездка в горы: смотровые точки, водопад и обед у реки. Без ночёвки, со встречей в Караколе и трансфером обратно в город.</p>
+          <div class="tour-foot">
+            <div class="tour-price">по запросу<small>группа / даты</small></div>
+            <span class="tour-cta">Выбрать →</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="tour" href="#book">
+        <div class="tour-card">
+          <div class="tour-top"><span class="tour-num">02</span><span class="tour-days">2 дня</span></div>
+          <h3>Алтын-Арашан</h3>
+          <p>Два дня в горячих источниках Алтын-Арашана: водолечебница, траверсы по ущелью и ночёвка в юрте у реки.</p>
+          <div class="tour-foot">
+            <div class="tour-price">по запросу<small>группа / даты</small></div>
+            <span class="tour-cta">Выбрать →</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="tour" href="#book">
+        <div class="tour-card">
+          <div class="tour-top"><span class="tour-num">03</span><span class="tour-days">3 дня</span></div>
+          <h3>Лесное — Алтын-Арашан</h3>
+          <p>Три дня в горах: Лесное → Алтын-Арашан → Ала-Куль → Лесное. Подходит для тех, кто едет впервые, но хочет весь маршрут.</p>
+          <div class="tour-foot">
+            <div class="tour-price">по запросу<small>группа / даты</small></div>
+            <span class="tour-cta">Выбрать →</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="tour" href="#book">
+        <div class="tour-card">
+          <div class="tour-top"><span class="tour-num">04</span><span class="tour-days">4 дня</span></div>
+          <h3>Ала-Куль или полный маршрут</h3>
+          <p>Основной маршрут: ак-Суу → Алтын-Арашан → перевал Ала-Куль (3521 м) → обратно. Промежуточные лагеря, выезд на рассвете к озеру.</p>
+          <div class="tour-foot">
+            <div class="tour-price">по запросу<small>группа / даты</small></div>
+            <span class="tour-cta">Выбрать →</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="tour" href="#book">
+        <div class="tour-card">
+          <div class="tour-top"><span class="tour-num">05</span><span class="tour-days">5 дней</span></div>
+          <h3>Большая программа «Ала-Куль»</h3>
+          <p>Полноценный поход: всё, что есть в 4-дневном маршруте, плюс день в юрточном лагере у озера и рассвет над перевалом.</p>
+          <div class="tour-foot">
+            <div class="tour-price">по запросу<small>группа / даты</small></div>
+            <span class="tour-cta">Выбрать →</span>
+          </div>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ПРОЖИВАНИЕ -->
+<section class="section" id="stay" style="border-top: 1px solid var(--line); padding-top: 60px;">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="num">02 / ПРОЖИВАНИЕ</div>
+        <h2>Две<br>опоры ночёвки</h2>
+      </div>
+      <p>Если маршрут не подходит — можно остановиться отдельно: в гостевом доме в Караколе или в юрточном лагере в Алтын-Арашане.</p>
+    </div>
+
+    <div class="stay">
+      <div class="stay-card">
+        <div class="stay-art">
+          <svg viewBox="0 0 560 260" role="img" aria-label="Гостевой дом в Караколе">
+            <rect width="560" height="260" fill="#274B38"/>
+            <path fill="#1B3A2A" d="M0 210 L120 160 L200 205 L290 140 L380 208 L470 160 L560 205 L560 260 L0 260 Z"/>
+            <path fill="#F4EDDE" d="M150 190 L280 190 L280 96 L215 96 L215 40 L245 18 L275 40 L275 96 L330 96 L330 190 Z"/>
+            <rect x="262" y="120" width="36" height="70" fill="#C4572E"/>
+            <path stroke="#F4EDDE" stroke-width="6" stroke-linecap="round" d="M120 232 L440 232"/>
+            <g fill="#D9A441"><circle cx="90" cy="146" r="6"/><circle cx="480" cy="132" r="6"/></g>
+          </svg>
+        </div>
+        <div class="stay-body">
+          <h3>Гостевой дом в Караколе</h3>
+          <p>Тихая улица, уютная гостевая комната и завтрак. Идеальное место для тех, кто прилетает в Бишкек и едет в горы с ночёвкой.</p>
+          <div class="chip-row"><span class="chip">Заселение с 14:00</span><span class="chip">Завтрак</span><span class="chip">WhatsApp check-in</span></div>
+        </div>
+      </div>
+
+      <div class="stay-card">
+        <div class="stay-art">
+          <svg viewBox="0 0 560 260" role="img" aria-label="Юрточный лагерь в Алтын-Арашане">
+            <rect width="560" height="260" fill="#123B2A"/>
+            <path fill="#1F4030" d="M0 220 L110 170 L180 212 L260 150 L330 212 L420 165 L560 215 L560 260 L0 260 Z"/>
+            <g transform="translate(90,168)">
+              <path d="M0 40 L46 6 L92 40 Z" fill="#F4EDDE"/>
+              <rect width="92" height="44" fill="#E9DFCC"/>
+              <path d="M4 40 L90 40" stroke="#0E2A21" stroke-width="4"/>
+            </g>
+            <g transform="translate(320,160) scale(.85)">
+              <path d="M0 46 L52 8 L104 46 Z" fill="#F4EDDE"/>
+              <rect width="104" height="52" fill="#E9DFCC"/>
+              <path d="M5 46 L99 46" stroke="#0E2A21" stroke-width="4"/>
+            </g>
+            <g fill="#D9A441"><circle cx="70" cy="120" r="5"/><circle cx="500" cy="140" r="5"/><circle cx="280" cy="86" r="4"/></g>
+          </svg>
+        </div>
+        <div class="stay-body">
+          <h3>Юрточный лагерь в Алтын-Арашане</h3>
+          <p>После дневного перехода — ужин, горячий источник и тишина. Несколько юрт у реки, место для костра и утренний чай.</p>
+          <div class="chip-row"><span class="chip">Ужин + завтрак</span><span class="chip">Горячие источники</span><span class="chip">Вид на ущелье</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Полоса диспетчерского уведомления -->
+<div class="owner-block" aria-hidden="true">
+  <div class="owner-anim">
+    <span>«Мы не гоняем. Мы ведём.» —</span><span>«Маршрут под вашу группу, а не наоборот.» —</span>
+    <span>«Мы знаем, где тропа узже, а оседлать её безопасно.» —</span><span>«Ответим в WhatsApp в тот же день.» —</span>
+    <span>«Мы не гоняем. Мы ведём.» —</span><span>«Маршрут под вашу группу, а не наоборот.» —</span>
+    <span>«Мы знаем, где тропа узже, а оседлать её безопасно.» —</span><span>«Ответим в WhatsApp в тот же день.» —</span>
+  </div>
+</div>
+
+<!-- ЗАЯВКА -->
+<section class="contact" id="book">
+  <div class="wrap" style="display:contents">
+    <div>
+      <div class="eyebrow" style="color: var(--pine)">03 / БРОНИРОВАНИЕ</div>
+      <h2>Напишите нам —<br><span>соберём маршрут</span> <span>под вас.</span></h2>
+      <p>Дата, группа, уровень подготовки, желаемый формат ночёвок. Ответим в WhatsApp в течение дня и предложим программу по дням.</p>
+
+      <a class="contact-phone" href="https://wa.me/996501282030" target="_blank" rel="noopener">
+        <span class="cp-ic">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path fill="#0E2A21" d="M20.5 3.5A11 11 0 0 0 3.6 17.3L2 22l4.8-1.6A11 11 0 1 0 20.5 3.5Z"/>
+            <path stroke="#0E2A21" stroke-width="1.6" stroke-linejoin="round" d="M8.5 9.5c1 2.5 4 5.5 6.5 6.5l1.6-1.6 2.4 1.6-1.5 2.4c-.4.6-1.3 1-2.2.8-3.2-.8-7.6-5.2-8.4-8.4-.2-.9.2-1.8.8-2.2l2.4-1.5 1.6 2.4-2.2 1.5Z"/>
+          </svg>
+        </span>
+        <span>
+          <span class="cp-l">WhatsApp · 24/7</span>
+          <span class="cp-n">+996 501 282 030</span>
+        </span>
+      </a>
+    </div>
+
+    <form class="form" onsubmit="event.preventDefault(); var d=new FormData(this); var msg=encodeURIComponent('Здравствуйте! Мы группа из' + String(d.get('pax')||'1') + ' человек, даты: ' + (d.get('date')||'гибкие') + ', формат: ' + (d.get('tour')||'уточнить')); window.open('https://wa.me/996501282030?text='+msg,'_blank');">
+      <div class="form-row">
+        <div><label for="pax">Количество человек</label><input id="pax" name="pax" type="number" min="1" max="40" value="2" required></div>
+        <div><label for="date">Дата старта</label><input id="date" name="date" type="date" required></div>
+      </div>
+
+      <label for="tour">Формат</label>
+      <select id="tour" name="tour" required>
+        <option value="1-day">1 день — ущелье Каракола</option>
+        <option value="2-day">2 дня — Алтын-Арашан</option>
+        <option value="3-day">3 дня — Лесное · Алтын-Арашан · Ала-Куль</option>
+        <option value="4-day" selected>4 дня — Ала-Куль или полный маршрут</option>
+        <option value="5-day">5 дней — большая программа</option>
+        <option value="custom">Свой маршрут</option>
+      </select>
+
+      <label for="level">Уровень подготовки</label>
+      <select id="level" name="level">
+        <option>Ездим впервые</option>
+        <option>Ездили раньше, недавно</option>
+        <option>Опытные всадники</option>
+      </select>
+
+      <label for="wish">Пожелания</label>
+      <textarea id="wish" name="wish" rows="3" placeholder="Ночёвка в юрте или гостевом доме, горячие источники, фотоаудит…"></textarea>
+
+      <button class="btn btn-gold" type="submit">Отправить запрос в WhatsApp →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-in">
+    <div>
+      <div class="foot-logo">ARGYMAQ</div>
+      <div style="font-size:11px; color:#62866F; margin-top:6px; letter-spacing:.08em; text-transform:uppercase;">Kyrgyzstan · Karakol</div>
+    </div>
+    <div class="foot-cols">
+      <div>
+        <div class="foot-h">Маршруты</div>
+        <a href="#tours">Ущелье Каракола · 1 день</a>
+        <a href="#tours">Алтын-Арашан · 2 дня</a>
+        <a href="#tours">Ала-Куль · 4 дня</a>
+        <a href="#tours">5 дней · большая программа</a>
+      </div>
+      <div>
+        <div class="foot-h">Связь</div>
+        <a href="tel:+996501282030">+996 501 282 030</a>
+        <a href="https://wa.me/996501282030" target="_blank" rel="noopener">WhatsApp · +996 501 282 030</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap foot-bot">
+    <span>© 2026 ARGYMAQ KYRGYZSTAN — конные маршруты из Каракола</span>
+    <span style="color:#44654F">Первый прототип. Фото обновим вместе с владельцем.</span>
+  </div>
+</footer>
+
+</body>
+</html>
